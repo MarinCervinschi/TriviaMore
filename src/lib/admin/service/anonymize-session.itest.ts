@@ -81,7 +81,7 @@ async function signIn(client: Client, email: string) {
 	expect(response.status).toBe(200);
 }
 
-/** Starts a Google flow at `path` and returns from Google as `user`. */
+/** Starts a Google flow at `path` and returns from Google as `user`, unless the start is refused. */
 async function throughGoogle(
 	client: Client,
 	path: "/link-social" | "/sign-in/social",
@@ -89,6 +89,7 @@ async function throughGoogle(
 ) {
 	googleUser = user;
 	const started = await client.post(path, { provider: "google", callbackURL: "/" });
+	if (started.status === 401) return started;
 	expect(started.status).toBe(200);
 	const { url } = (await started.json()) as { url: string };
 	const state = new URL(url).searchParams.get("state");

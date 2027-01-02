@@ -27,7 +27,7 @@
 		"pg-boss": "12.37.0",
 		"react": "19.2.4",
 		"react-dom": "19.2.4",
-		"zod": "4.6.5"
+		"zod": "4.6.7"
 	},
 	"devDependencies": {
 		"@tailwindcss/vite": "4.2.2",
@@ -41,6 +41,6 @@
 		"tailwindcss": "4.2.2",
 		"tsx": "4.21.0",
 		"typescript": "5.9.3",
-		"vite": "7.3.1"
+		"vite": "7.3.8"
 	}
 }

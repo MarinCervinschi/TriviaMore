@@ -12,6 +12,42 @@ reaches users, and the git history covers everything before that.
 
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 3.9.2 — 2027-01-02
+
+Fixes, dependency updates and a build that no longer reads secrets. Nothing changes for students. One
+migration, applied after the deploy.
+
+### Changed
+
+- The Docker build reads no secrets: the three `VITE_*` values arrive as build arguments, and the image
+  verifies the Infisical CLI it downloads before installing it (#243).
+- CI pins every action by commit SHA and fails on a critical advisory in the production dependencies
+  (#245).
+
+### Fixed
+
+- A downloaded request attachment is named with the extension it was stored with (#241).
+- The syllabus import decodes only valid character references, and a class that fails no longer stops
+  the run (#241).
+- The admin console accepts writes only from its own origin, and serves what its source proxy returns as
+  an inert attachment, to `fetch` only (#242).
+
+### Removed
+
+- The `fts` columns of `catalog.courses` and `catalog.classes`, with their indexes. BM25 search replaced
+  them in 3.9.0 (#239).
+
+### Security
+
+- `vite` 7.3.8, `zod` 4.6.7, `nodemailer` 11.4.1 and `better-auth` 1.7.32, with the transitive packages
+  that could move. `nodemailer` ships its own types, so `@types/nodemailer` is gone (#246).
+
+### Migrations
+
+- `0006_drop_fts`: drops `courses_fts_idx`, `classes_fts_idx` and both `fts` columns. Destructive. Apply
+  it after this release is deployed, not before: 3.9.1 still returns `fts` when the admin creates or
+  updates a course or a class.
+
 ## 3.9.1 — 2026-11-17
 
 A fix-only release that updates TanStack Start. No migrations.
